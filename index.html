@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Support Compass</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">✦</div>
+          <div>
+            <p class="eyebrow">Student Services</p>
+            <h1>Student Support Compass</h1>
+            <p class="brand-copy">Practical next steps for K-12 classrooms</p>
+          </div>
+        </div>
+
+        <nav class="side-nav">
+          <button class="nav-item active" data-section="dashboard">Home</button>
+          <button class="nav-item" data-section="builder">Build a Support Plan</button>
+          <button class="nav-item" data-section="library">Strategy Library</button>
+          <button class="nav-item" data-section="saved">Saved Ideas</button>
+          <button class="nav-item" data-section="referral">Referral Guidance</button>
+        </nav>
+
+        <section class="sidebar-group">
+          <p class="group-title">Browse by Need</p>
+          <div id="need-links" class="need-links"></div>
+        </section>
+
+        <section class="sidebar-note">
+          <p class="group-title">Designed for your context</p>
+          <p>
+            Supports mainstream classrooms, multilingual learners, and collaborative follow-up with student services.
+          </p>
+        </section>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <label class="search-bar">
+            <span>Search strategies, needs, or keywords</span>
+            <input id="search-input" type="search" placeholder="Try 'visual schedule', 'writing stamina', or 'grade 4'" />
+          </label>
+
+          <div class="topbar-actions">
+            <button class="ghost-button">Help</button>
+            <button class="ghost-button" id="view-saved-button">Saved</button>
+            <div class="user-chip">International School Team</div>
+          </div>
+        </header>
+
+        <section class="hero-card" id="dashboard">
+          <div>
+            <p class="eyebrow">Teacher Support Hub</p>
+            <h2>Help teachers find the right support faster.</h2>
+            <p class="hero-copy">
+              This prototype is built for busy K-12 teachers: quick classroom strategies first, clearer escalation paths second, and a simple way to document what has already been tried.
+            </p>
+            <div class="hero-actions">
+              <button class="primary-button" data-section-target="builder">Build a Support Plan</button>
+              <button class="secondary-button" data-section-target="library">Explore Strategies</button>
+            </div>
+          </div>
+
+          <div class="hero-panel">
+            <p class="hero-panel-title">What makes this practical</p>
+            <ul class="feature-list">
+              <li>Starts with teacher language, not specialist jargon</li>
+              <li>Highlights classroom-ready strategies before referral</li>
+              <li>Supports multilingual and culturally responsive classrooms</li>
+              <li>Gives student services cleaner information when help is needed</li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="content-grid">
+          <section class="main-column">
+            <section class="panel" id="library">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Core Library</p>
+                  <h3>Browse by Need</h3>
+                </div>
+                <p class="section-note">Tap a need area to see teacher-friendly strategies and first steps.</p>
+              </div>
+              <div id="need-grid" class="need-grid"></div>
+            </section>
+
+            <section class="panel builder-panel" id="builder">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Guided Workflow</p>
+                  <h3>Build a Support Plan</h3>
+                </div>
+                <p class="section-note">Turn teacher observations into a short, actionable plan.</p>
+              </div>
+
+              <form id="support-plan-form" class="support-form">
+                <label>
+                  Student concern
+                  <select id="need-select" required></select>
+                </label>
+                <label>
+                  Grade band
+                  <select id="grade-select">
+                    <option value="All Grades">All Grades</option>
+                    <option value="Early Years">Early Years</option>
+                    <option value="Elementary">Elementary</option>
+                    <option value="Middle School">Middle School</option>
+                    <option value="High School">High School</option>
+                  </select>
+                </label>
+                <label class="wide">
+                  What is the teacher seeing?
+                  <textarea id="concern-input" rows="4" placeholder="Example: Student starts tasks late, seems overwhelmed by multi-step directions, and often leaves work unfinished."></textarea>
+                </label>
+                <label>
+                  Urgency
+                  <select id="urgency-select">
+                    <option value="routine">Routine classroom concern</option>
+                    <option value="watch">Needs close monitoring</option>
+                    <option value="referral">Teacher may need student services soon</option>
+                  </select>
+                </label>
+                <label>
+                  Strength to build on
+                  <input id="strength-input" type="text" placeholder="Example: strong oral language, enjoys visuals, works well with peers" />
+                </label>
+                <button class="primary-button wide" type="submit">Generate Plan</button>
+              </form>
+
+              <div id="plan-output" class="plan-output empty">
+                <p>Your support plan will appear here with suggested strategies, classroom language, and referral guidance.</p>
+              </div>
+            </section>
+          </section>
+
+          <aside class="right-column">
+            <section class="panel spotlight-card">
+              <p class="eyebrow">Quick Strategy Idea</p>
+              <h3 id="spotlight-title">Chunk the Task</h3>
+              <p id="spotlight-copy">
+                Break long assignments into short visible steps and show the student what “done for now” looks like.
+              </p>
+              <button class="secondary-button" id="shuffle-idea">Show Another Idea</button>
+            </section>
+
+            <section class="panel saved-panel" id="saved">
+              <div class="section-heading compact">
+                <div>
+                  <p class="eyebrow">Teacher Tools</p>
+                  <h3>Saved Ideas</h3>
+                </div>
+              </div>
+              <div id="saved-list" class="saved-list"></div>
+            </section>
+
+            <section class="panel referral-panel" id="referral">
+              <p class="eyebrow">When to Contact Student Services</p>
+              <h3>Clear escalation guidance</h3>
+              <ul class="feature-list warning">
+                <li>Concerns continue after several targeted supports</li>
+                <li>Safety, significant distress, or rapid changes appear</li>
+                <li>Academic difficulties occur across settings or subjects</li>
+                <li>Teachers need help coordinating family or specialist follow-up</li>
+              </ul>
+              <div class="referral-box">
+                <p class="referral-label">Bring to the conversation</p>
+                <p>Observed concern, strategies already tried, what helped, and examples of student work or behavior.</p>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <template id="need-card-template">
+      <article class="need-card">
+        <div class="need-icon"></div>
+        <h4></h4>
+        <p class="need-summary"></p>
+        <div class="strategy-tags"></div>
+        <div class="card-actions">
+          <button class="secondary-button small">Preview Strategies</button>
+          <button class="save-button" type="button">Save</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
